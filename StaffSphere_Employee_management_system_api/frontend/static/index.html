@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffSphere — Employee Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="/"><span class="brand-icon">S</span>Staff<span>Sphere</span></a>
+        <p class="side-caption">WORKSPACE</p>
+        <a class="nav active" href="/">▦ &nbsp; Overview</a>
+        <a class="nav" href="#directory">♙ &nbsp; Employees</a>
+        <div class="side-bottom">
+            <div class="tip">
+                <b>People, organized.</b>
+                <p>A simple space to manage your team records.</p>
+            </div>
+            <div class="connection">
+                <i class="__CONNECTION_CLASS__"></i>
+                <span>__CONNECTION_TEXT__</span>
+            </div>
+        </div>
+    </aside>
+    <main>
+        <header class="topbar">
+            <span>Workspace <b>/</b> Overview</span>
+            <span class="profile">P</span>
+        </header>
+        <section class="welcome">
+            <div>
+                <small>TEAM MANAGEMENT</small>
+                <h1>Employee overview</h1>
+                <p>Manage your people, all in one place.</p>
+            </div>
+            <a class="primary" href="#overlay">＋ Add employee</a>
+        </section>
+        <section class="stats">
+            <article>
+                <div class="stat-label">Total employees <span>♙</span></div>
+                <strong>__TOTAL_COUNT__</strong>
+                <small>People in your directory</small>
+            </article>
+            <article>
+                <div class="stat-label">Departments <span>▤</span></div>
+                <strong>__DEPARTMENT_COUNT__</strong>
+                <small>Unique departments</small>
+            </article>
+            <article>
+                <div class="stat-label">Average salary <span>₹</span></div>
+                <strong>__AVERAGE_SALARY__</strong>
+                <small>Across all employees</small>
+            </article>
+        </section>
+        <section class="directory" id="directory">
+            <div class="directory-title">
+                <div>
+                    <h2>All employees</h2>
+                    <p>View and manage your employee records.</p>
+                </div>
+                <span class="count">__RECORD_COUNT__</span>
+            </div>
+            <form class="toolbar" action="/" method="get">
+                <label class="search">⌕ <input name="search" placeholder="Search by employee name..." type="search" value="__SEARCH_VALUE__"></label>
+                <select name="department">__DEPARTMENT_OPTIONS__</select>
+                <button class="outline" type="submit">Search</button>
+                <a class="outline-link" href="/">↻ Refresh</a>
+            </form>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>EMPLOYEE ID</th>
+                            <th>DEPARTMENT</th>
+                            <th>MONTHLY SALARY</th>
+                            <th class="right">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>__EMPLOYEE_ROWS__</tbody>
+                </table>
+            </div>
+            <div class="table-foot">
+                <span>__SHOWING_TEXT__</span>
+                <span>Connected to your existing FastAPI API</span>
+            </div>
+        </section>
+        <footer>StaffSphere · Employee Management System</footer>
+    </main>
+    <div class="overlay __OVERLAY_CLASS__" id="overlay">
+        <section class="modal">
+            <div class="modal-head">
+                <div>
+                    <small>EMPLOYEE DETAILS</small>
+                    <h2>__MODAL_TITLE__</h2>
+                </div>
+                <a class="close" href="/" aria-label="Close">×</a>
+            </div>
+            <form action="__FORM_ACTION__" method="post">
+                <label>Full name
+                    <input name="name" required minlength="3" placeholder="e.g. Rahul Patil" value="__FORM_NAME__">
+                </label>
+                <label>Department
+                    <input name="department" required minlength="2" placeholder="e.g. Engineering" value="__FORM_DEPARTMENT__">
+                </label>
+                <label>Monthly salary (₹)
+                    <input name="salary" required type="number" min="1" step="1" placeholder="e.g. 35000" value="__FORM_SALARY__">
+                </label>
+                <p class="error">__FORM_ERROR__</p>
+                <div class="modal-actions">
+                    <a class="outline-link" href="/">Cancel</a>
+                    <button class="primary" type="submit">__SAVE_LABEL__</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="toast __TOAST_CLASS__">__TOAST_TEXT__</div>
+</body>
+</html>
