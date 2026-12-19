@@ -98,7 +98,6 @@ http://127.0.0.1:8000/docs
 - Organizing backend and frontend code into separate directories.
 - Testing API endpoints using FastAPI's interactive Swagger documentation.
 - Understanding how decoupled frontend and backend applications communicate.
-
+  
 ---
-
 **Developed by Paras Chavan**
